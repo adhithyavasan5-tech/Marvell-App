@@ -1,0 +1,2 @@
+insert into teams(name,universe_id,background,leadership) select 'Avengers',id,'A team assembled to face threats no single hero can handle.','Steve Rogers leads in the field' from universes where name='MCU' on conflict do nothing;
+insert into team_members select t.id,v.id from teams t join character_versions v on v.universe_id=t.universe_id where t.name='Avengers' and 'Avengers'=any(v.teams) on conflict do nothing;
