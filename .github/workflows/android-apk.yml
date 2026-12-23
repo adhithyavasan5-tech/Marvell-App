@@ -1,4 +1,5 @@
-﻿name: MARVELVERSE Android APK
+﻿
+name: MARVELVERSE Android APK
 
 on:
   workflow_dispatch:
@@ -31,7 +32,7 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-           - name: Set up Android SDK
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
           accept-android-sdk-licenses: true
