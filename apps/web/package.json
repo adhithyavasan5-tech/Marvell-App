@@ -8,6 +8,8 @@
   "import:characters": "node --env-file=.env.import scripts/import-characters.mjs"
  },
  "dependencies": {
+  "@capacitor/android": "^8.7.2",
+  "@capacitor/core": "^8.7.2",
   "@dnd-kit/helpers": "^0.5.4",
   "@dnd-kit/react": "^0.5.4",
   "@supabase/supabase-js": "^2.45.4",
@@ -17,6 +19,7 @@
   "react-router-dom": "6.28.0"
  },
  "devDependencies": {
+  "@capacitor/cli": "^8.7.2",
   "@tailwindcss/vite": "^4.3.5",
   "@types/react": "18.3.12",
   "@types/react-dom": "18.3.1",
