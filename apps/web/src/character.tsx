@@ -598,14 +598,11 @@ export function Characters() {
     const person = (character.character_versions ?? []).flatMap((v: any) => [...v.movie_cast, ...v.series_cast]).find((c: any) => c.actors?.profile_path)?.actors.profile_path
     return person ? photo(person) : null
   }
-  const numberedCount = ordered.filter((c: any) => c.display_order != null).length
-  const missingOrderNumbers = Array.from({ length: 100 }, (_, index) => index + 1).filter(order => !ordered.some((c: any) => c.display_order === order))
   return <div className="character-index"><header className="mb-6">
     <p className="mb-1 text-xs font-semibold uppercase tracking-[.25em] text-[#ed1d24]">MARVELVERSE DATABASE</p><h1 className="text-4xl font-bold md:text-5xl">Characters</h1>
     <p className="mt-2 text-white/60">Heroes, villains and stories across Marvel screen universes.</p></header>
     <div className="character-search"><input aria-label="Search characters by name or alias" placeholder="Search characters by name or alias" value={q} onChange={e => { setQ(e.target.value); setPage(0) }} />
       {q && <button type="button" className="character-search-clear" aria-label="Clear character search" onClick={() => { setQ(''); setTerm(''); setPage(0) }}>Clear</button>}</div>
-    {missingOrderNumbers.length > 0 && <p className="mb-4 rounded-lg border border-white/10 bg-white/[.04] p-3 text-sm text-white/65">Supabase has display order values for {numberedCount} characters. Missing order numbers: {missingOrderNumbers.map(order => `#${order}`).join(', ')}. Characters without an order follow the numbered entries.</p>}
     <div className="mb-4 flex items-center justify-between text-sm text-white/60"><span>{matches.length} characters</span><Link to="/compare" className="text-white underline decoration-[#ed1d24] underline-offset-4">Compare characters</Link></div>
     <Status s={s} />{!s.loading && !s.error && !matches.length && <p>No characters match these filters.</p>}
     <div className="cards character-cards">{list.map((character: any) => {

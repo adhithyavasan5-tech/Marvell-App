@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, Heart, Play, Search, User } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Globe, Heart, Instagram, Linkedin, Play, Search, User } from 'lucide-react'
 import { db } from './db'
 import { imageUrl } from './image-url'
 export { imageUrl } from './image-url'
@@ -70,7 +70,18 @@ export function Home() {
       <Link to={hero.backdrop_path ? `/movies/${hero.id}` : '/movies'} className="btn">{hero.backdrop_path ? 'View details' : 'Browse movies'}</Link></header>}
     <section className="home-movie-section p-5 md:p-10"><h2>Movies</h2>
       {showcase.error ? <p role="alert">{showcase.error}</p> : !showcase.loading && !orderedMovies.length ? <p>No showcase movies are available.</p> : <div className="home-movie-grid">{galleryMovies.map((movie: any) => <HomeMovieCard key={movie.id} movie={movie} />)}</div>}
-    </section></>
+    </section>
+    <footer className="home-creator-credit">
+      <p className="home-creator-label">Created by</p>
+      <p className="home-creator-name">Adhithyavasan R</p>
+      <nav className="home-creator-links" aria-label="Creator social links">
+        <a href="https://www.instagram.com/hht__adhithya__18?gwpx=emR0and4ZXB3cWY0" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram aria-hidden="true" /></a>
+        <a href="https://www.linkedin.com/in/adhithyavasan-r" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin aria-hidden="true" /></a>
+        <a href="https://profectional-portfolio-two.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" title="Portfolio"><Globe aria-hidden="true" /></a>
+      </nav>
+      <p className="home-creator-copyright">© MARVELVERSE | All rights reserved.</p>
+    </footer>
+  </>
 }
 
 const uniqueMovies = (items: any[]) => [...new Map(items.map(m => [m.id, m])).values()]

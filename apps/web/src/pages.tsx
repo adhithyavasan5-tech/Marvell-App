@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 import { ArrowLeft, Eye, EyeOff, Shield, UserRound, LockKeyhole, CircleHelp, FileText, LogOut, Heart, ListVideo } from 'lucide-react'
 import { db } from './db'
+import marvelverseLogo from './marvelverse-logo.png'
 import { createProfileAvatarSignedUrl, PROFILE_AVATAR_UPDATED, resolveProfileAvatar } from './profile-avatar'
 
 const questions = [
@@ -11,7 +12,7 @@ const questions = [
 ]
 
 function AuthFrame({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
-  return <section className="account-page"><div className="account-panel"><Link to="/" className="account-brand">MARVEL<span>VERSE</span></Link><div className="account-rule" />
+  return <section className="account-page"><div className="account-panel"><Link to="/" className="account-brand"><img src={marvelverseLogo} alt="MARVELVERSE" /></Link><div className="account-rule" />
     <h1>{title}</h1><p className="account-subtitle">{subtitle}</p>{children}</div></section>
 }
 function Field({ label, children }: { label: string; children: ReactNode }) { return <label className="account-field"><span>{label}</span>{children}</label> }

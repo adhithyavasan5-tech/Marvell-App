@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Check, Copy, History, LoaderCircle, MessageSquarePlus, MoreHorizontal, Pencil, Plus, Send, Sparkles, Trash2, X } from 'lucide-react'
 import type { Session } from '@supabase/supabase-js'
 import { db } from './db'
+import marvelverseLogo from './marvelverse-logo.png'
 
 type Src = { label: string; url?: string }
 type Msg = { id: number; role: 'user' | 'assistant'; content: string; label?: string; mode?: string; sources?: Src[] }
@@ -33,6 +34,9 @@ function Md({ text }: { text: string }) {
     index++
   }
   return <div className="ai-markdown">{content}</div>
+}
+function AiUpdateAnnouncement() {
+  return <p className="ai-update-announcement">The complete AI experience will arrive in the next update.</p>
 }
 const SourceLink = ({ source }: { source: Src }) => source.url?.startsWith('/') ? <Link to={source.url}>{source.label}</Link>
   : source.url && /^https?:\/\//.test(source.url) ? <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a> : <span>{source.label}</span>
@@ -138,12 +142,13 @@ export function Ask() {
     if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); inputRef.current?.form?.requestSubmit() }
   }
 
-  if (!session) return <section className="ai-shell ai-signed-out"><Sparkles aria-hidden="true" /><h1>MARVELVERSE AI</h1><p>Sign in to ask questions and keep your conversations.</p><Link to="/login">Log in</Link></section>
+  if (!session) return <section className="ai-shell ai-signed-out"><img src={marvelverseLogo} alt="MARVELVERSE" /><h1>MARVELVERSE AI</h1><AiUpdateAnnouncement /><p>Sign in to ask questions and keep your conversations.</p><Link to="/login">Log in</Link></section>
   const lastAi = [...msgs].reverse().find(message => message.role === 'assistant')?.id
   return <section className="ai-shell" aria-label="MARVELVERSE AI Assistant">
-    <header className="ai-header"><div className="ai-brand"><span className="ai-brand-mark"><Sparkles size={19} aria-hidden="true" /></span><div><p>MARVELVERSE / INTELLIGENCE</p><h1>AI Assistant</h1></div></div>
+    <header className="ai-header"><div className="ai-brand"><span className="ai-brand-mark"><img src={marvelverseLogo} alt="" /></span><div><p>MARVELVERSE / INTELLIGENCE</p><h1>AI Assistant</h1></div></div>
       <div className="ai-toolbar"><button type="button" className="ai-tool-button" onClick={() => void open(null)}><Plus size={16} />New chat</button><button type="button" className={`ai-tool-button${hist ? ' active' : ''}`} onClick={() => setHist(value => !value)}><History size={16} />History<span>{convs.length}</span></button></div>
     </header>
+    <AiUpdateAnnouncement />
     {hist && <section className="ai-history" aria-label="Chat history"><div className="ai-history-heading"><strong>Previous conversations</strong><button type="button" className="ai-close-history" aria-label="Close history" onClick={() => setHist(false)}><X size={17} /></button></div>
       {convs.length ? convs.map(conversation => <div className={`ai-history-row${cid === conversation.id ? ' selected' : ''}`} key={conversation.id}>
         {renaming === conversation.id ? <><input aria-label="Conversation name" value={title} maxLength={120} onChange={event => setTitle(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') void rename(conversation.id); if (event.key === 'Escape') setRenaming(null) }} /><button type="button" aria-label="Save title" onClick={() => void rename(conversation.id)}><Check size={15} /></button></>
